@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>CURDIA PN 슬개건 보호대 상세페이지</title>
+<!-- 폭 전환: index.html?w=860 (네이버) / index.html?w=780 (쿠팡) -->
+<style>
+@font-face{font-family:"Wanted Sans";src:url(fonts/WantedSansVariable.woff2) format("woff2");font-weight:400 1000}
+:root{
+  --w:860px; --m:60px;
+  --ground:#fff; --ink:#151515; --taupe:#6e6253; --pale:#f2f0ec; --slot:#d4d4d4; /* 기존 CURDIA 상세의 흑백·웜그레이·토프 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff}
+body{width:var(--w);margin:0 auto;background:var(--ground);color:var(--ink);
+  font:500 32px/1.55 "Wanted Sans",sans-serif;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+section{position:relative;overflow:hidden}
+.in{padding:0 var(--m)}
+h1{font-size:120px;line-height:1.12;font-weight:800;letter-spacing:-.05em}
+h2{font-size:84px;line-height:1.16;font-weight:800;letter-spacing:-.045em}
+h3{font-size:42px;line-height:1.3;font-weight:750;letter-spacing:-.035em}
+.lead{font-size:36px;line-height:1.5;margin-top:32px}
+.small{font-size:28px;line-height:1.5}
+p,li,dd,.slot{text-wrap:balance}
+b{font-weight:750}
+.taupe{background:var(--taupe);color:#fff}
+.black{background:var(--ink);color:#fff}
+.pale{background:var(--pale)}
+
+/* 사진 자리 */
+.slot{background:var(--slot);color:var(--ink);padding:36px;display:flex;flex-direction:column;justify-content:flex-end;font-size:28px;line-height:1.45}
+.slot b{font-size:34px;line-height:1.35}
+.slot i{font-style:normal;font-size:26px;margin-top:8px}
+.full{width:var(--w)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .slot{padding:28px}
+
+/* 1 훅 */
+.hook{padding-top:92px}
+.hook .name{margin-top:28px;font-weight:750;font-size:34px}
+.hook .slot{height:860px;margin-top:60px}
+/* 2 신뢰 한 줄 */
+.strap{padding:44px var(--m)}
+.strap p{font-size:44px;line-height:1.25;font-weight:750;letter-spacing:-.035em}
+.strap .small{font-size:28px;font-weight:500;letter-spacing:-.02em;margin-top:8px}
+/* 3 공감 */
+.feel{padding:120px var(--m) 128px;background:var(--pale)}
+.feel p{font-size:44px;line-height:1.42;font-weight:600;letter-spacing:-.035em;margin-top:44px}
+.feel h2+p{margin-top:64px}
+/* 4 위치 */
+.where{padding-top:128px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;margin-top:60px}
+.cmp figure{background:#e7e2da;padding-top:44px;text-align:center}
+.cmp figure:last-child{background:var(--taupe);color:#fff}
+.cmp figcaption{font-size:34px;font-weight:750;line-height:1.35;height:118px}
+.cmp svg{display:block;width:300px;margin:0 auto}
+.where .note{padding:24px var(--m) 0}
+.where .slot{height:680px;margin-top:64px}
+/* 5 이유 */
+.why{padding-top:140px}
+.why .slot{margin-top:60px}
+.why .two{margin-top:12px}.why .two .slot{margin-top:0;height:440px}
+.velcro .slot{height:760px;margin:0}
+.velcro .in{padding-top:64px}
+.velcro{padding-top:140px}
+.bag{padding:120px 0;margin-top:140px}
+.bag .slot{height:640px;margin:60px var(--m) 0}
+/* 6 착용법 */
+.how{padding-top:140px}
+.how ol{list-style:none;margin-top:64px;display:grid;gap:12px}
+.how ol>li{display:grid;grid-template-columns:400px 1fr;background:var(--pale);min-height:400px}
+.how ol>li>div:last-child{padding:40px 36px;align-self:center}
+.how ol p{margin-top:14px;font-size:30px}
+.care{padding:72px var(--m) 80px;margin-top:12px}
+.care ul{list-style:none;margin-top:28px;display:grid;gap:22px}
+/* 7 후기·신뢰 */
+.voice{padding-top:140px}
+.voice .slot{height:460px;margin-top:56px}
+.wmac{padding:120px 0;margin-top:140px}
+.wmac h2{font-size:116px;line-height:1.12}
+.wmac .slot{height:520px;margin-top:60px}
+.made{padding-top:140px}
+.made .two{margin-top:56px}.made .slot{height:460px}
+.made .cap{margin-top:20px;font-size:32px;font-weight:700;line-height:1.4}
+/* 8 혜택 */
+.perk{padding-top:140px}
+.perk .slot{height:260px;margin-top:48px}
+/* 9 스펙 */
+.spec{padding:140px 0}
+dl{margin-top:52px;display:grid;gap:8px}
+dl div{display:grid;grid-template-columns:200px 1fr;background:var(--pale);padding:26px 32px;font-size:32px;line-height:1.45}
+dt{font-weight:750}
+.tofill{background:var(--slot);padding:2px 14px}
+/* 10 사이즈 */
+.size{padding:120px 0 110px}
+.measure{display:grid;grid-template-columns:320px 1fr;gap:36px;margin-top:56px;align-items:center}
+.measure svg{display:block;width:320px}
+.measure p+p{margin-top:28px}
+.range{display:grid;grid-template-columns:13fr 12fr;gap:6px;margin-top:64px}
+.range div{background:#fff;color:var(--ink);padding:32px 28px 30px}
+.range div:last-child{background:var(--ink);color:#fff}
+.range b{display:block;font-size:72px;line-height:1.1;font-weight:800;letter-spacing:-.045em}
+.range span{display:block;font-size:38px;font-weight:700;margin-top:8px;white-space:nowrap}
+.size .tips{margin-top:44px;list-style:none;display:grid;gap:18px}
+.buy{padding:96px var(--m) 108px}
+.buy p{margin-top:32px;font-size:36px;line-height:1.5}
+.buy .small{font-size:30px;margin-top:20px}
+
+/* 쿠팡 780 : 글자는 줄이지 않고 여백과 칸만 줄임 */
+.w780{--w:780px;--m:48px}
+.w780 h1{font-size:110px}
+.w780 h2{font-size:77px}
+.w780 .wmac h2{font-size:106px}
+.w780 .hook .slot{height:800px}
+.w780 .how ol>li{grid-template-columns:350px 1fr}
+.w780 .measure{grid-template-columns:300px 1fr;gap:28px}
+.w780 .measure svg{width:300px}
+.w780 dl div{grid-template-columns:170px 1fr;padding:26px 28px}
+</style>
+</head>
+<body>
+<script>if(new URLSearchParams(location.search).get('w')==='780')document.body.className='w780'</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leg" viewBox="0 0 300 520">
+    <path d="M58 0C56 84 78 142 90 196C84 220 85 246 95 270C80 304 70 350 84 408C94 452 104 486 106 520H178C182 482 206 432 212 380C216 336 204 302 195 270C205 246 206 220 200 196C214 142 238 84 240 0Z"/>
+  </symbol>
+</svg>
+
+<!-- 1 훅 -->
+<section class="hook" data-cut="01-훅">
+  <div class="in">
+    <h1>무릎 보호대,<br>덥고 답답했다면</h1>
+    <p class="lead">무릎을 통째로 덮지 말고, 무릎 아래만 감아 보세요.</p>
+    <p class="name">CURDIA PN 슬개건 보호대, 2026년형</p>
+  </div>
+  <div class="slot full"><b>사진 1. 뛰러 나가기 직전</b>운동복에 러닝화 차림, 무릎 아래에 PN을 감고 선 다리. 허벅지부터 신발까지 보이게, 제품은 화면 가운데.</div>
+</section>
+
+<!-- 2 짧은 신뢰 -->
+<section class="strap black" data-cut="02-신뢰한줄">
+  <p>WMAC 2026 공식 후원</p>
+  <p class="small">2026 대구 세계마스터즈육상경기대회</p>
+</section>
+
+<!-- 3 공감 -->
+<section class="feel" data-cut="03-공감">
+  <h2>뛸 때마다 무릎 아래가<br>신경 쓰여서</h2>
+  <p>보호대를 찼더니, 이번엔 덥고 답답했다.</p>
+  <p>신발까지 다 신었는데, 차려면 다시 벗어야 했다.</p>
+  <p>결국 서랍에 넣어 두고 그냥 나갔다.</p>
+</section>
+
+<!-- 4 착용 위치 -->
+<section class="where" data-cut="04-착용위치">
+  <div class="in">
+    <h2>그래서 PN은<br>무릎 아래만 감아요</h2>
+    <p class="lead">무릎뼈 바로 아래, 슬개건 자리에 두르는 보호대예요. 무릎 전체를 덮지 않습니다.</p>
+  </div>
+  <div class="cmp">
+    <figure><figcaption>무릎을<br>덮는 보호대</figcaption>
+      <svg viewBox="0 0 300 520" role="img" aria-label="무릎 전체를 덮는 보호대 그림"><use href="#leg" fill="#d6c8b7"/>
+        <path d="M72 118Q148 134 226 118C220 150 208 178 202 196C208 220 207 246 197 270C204 292 212 318 214 344Q146 362 76 344C78 318 84 292 93 270C83 246 82 220 88 196C84 176 76 148 72 118Z" fill="#151515"/></svg></figure>
+    <figure><figcaption>CURDIA PN<br>무릎 아래만</figcaption>
+      <svg viewBox="0 0 300 520" role="img" aria-label="무릎뼈 바로 아래에 두른 CURDIA PN 위치 그림"><use href="#leg" fill="#d6c8b7"/>
+        <ellipse cx="147" cy="222" rx="33" ry="38" fill="#bba994"/>
+        <path d="M91 272Q146 288 200 272C205 285 209 298 211 312Q146 332 79 312C81 298 86 285 91 272Z" fill="#151515"/></svg></figure>
+  </div>
+  <p class="small note">감는 위치를 보여 주는 그림이에요. 실제 제품 모양과 다를 수 있어요.</p>
+  <div class="slot full"><b>사진 2. 착용 위치 클로즈업</b>무릎을 편 정면. 무릎뼈가 드러나고 바로 아래에 PN이 감긴 모습. 배경은 단색.</div>
+</section>
+
+<!-- 5 이유 1 -->
+<section class="why" data-cut="05-이유1-옷위맨살">
+  <div class="in">
+    <h2>옷 위에도, 맨살에도<br>그냥 감으면 돼요</h2>
+    <p class="lead">레깅스를 입은 날도, 반바지를 입은 날도 괜찮아요. 신발을 신은 채로도 찰 수 있어요.</p>
+  </div>
+  <div class="slot full" style="height:640px"><b>사진 3. 레깅스 위 착용</b>옆모습. 레깅스나 트레이닝 바지 위에 PN을 감은 다리.</div>
+  <div class="two">
+    <div class="slot"><b>사진 4. 맨살 착용</b>반바지 차림, 같은 각도.</div>
+    <div class="slot"><b>사진 5. 신발 신은 채</b>러닝화를 신고 앉아 감는 모습.</div>
+  </div>
+</section>
+
+<!-- 5 이유 2 -->
+<section class="velcro" data-cut="06-이유2-벨크로">
+  <div class="slot full"><b>사진 6. 벨크로 붙이는 손</b>스트랩 끝을 잡고 붙이기 직전. 손과 벨크로 면이 크게 보이게.</div>
+  <div class="in">
+    <h2>신발 벗을 필요 없이<br>바로 감아요</h2>
+    <p class="lead">발부터 끼워 올리는 방식이 아니에요. 다리에 대고 감아서 벨크로로 붙이면 됩니다.</p>
+  </div>
+</section>
+
+<!-- 5 이유 3 -->
+<section data-cut="07-이유3-수납">
+  <div class="bag black">
+    <div class="in">
+      <h2>다 뛰고 나면<br>말아서 가방에 쏙</h2>
+      <p class="lead">작게 말리니까 운동 가방에 넣어 다니기 편해요.</p>
+    </div>
+    <div class="slot"><b>사진 7. 말아서 가방에 넣는 모습</b>돌돌 만 PN을 운동 가방에 넣는 손. 물병이나 휴대폰을 옆에 두어 크기가 가늠되게.</div>
+  </div>
+</section>
+
+<!-- 6 착용법 + 주의 -->
+<section class="how" data-cut="08-착용법">
+  <h2 class="in">처음 차도<br>어렵지 않아요</h2>
+  <ol>
+    <li><div class="slot"><b>사진 8</b>한쪽 벨크로를 안쪽으로 당겨 붙이는 손</div><div><h3>먼저, 한쪽 고정</h3><p>한쪽 벨크로를 안쪽으로 당겨 붙여요.</p></div></li>
+    <li><div class="slot"><b>사진 9</b>EVA 폼을 무릎뼈 바로 아래에 맞추는 손</div><div><h3>그다음, 위치 맞추기</h3><p>EVA 폼이 무릎뼈 바로 아래에 오게 맞춰요.</p></div></li>
+    <li><div class="slot"><b>사진 10</b>폼을 누른 채 남은 벨크로를 붙이는 손</div><div><h3>마지막, 감아 붙이기</h3><p>폼을 누른 채 남은 벨크로를 감아 붙이면 끝이에요.</p></div></li>
+  </ol>
+  <div class="care pale">
+    <h3>차기 전에 꼭 읽어 주세요</h3>
+    <ul>
+      <li>너무 세게 조이지 마세요. 저리거나 피부색이 변하면 바로 풀어 주세요.</li>
+      <li>상처가 있거나 습진·피부염이 있는 부위에는 쓰지 마세요.</li>
+      <li>가려움이나 발진 같은 이상이 느껴지면 바로 멈추고 의사와 상담하세요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 후기 -->
+<section class="voice" data-cut="09-후기자리">
+  <div class="in">
+    <h2>먼저 써 본 분들의<br>이야기</h2>
+    <div class="slot"><b>후기 자리</b>아직 후기가 없어 비워 둔 칸입니다. 실제 구매자가 남긴 후기가 모이면 2~3개를 원문 그대로 넣습니다. 그 전에는 이 구간을 빼고 올리세요.</div>
+  </div>
+</section>
+
+<!-- 7 상세 신뢰 -->
+<section data-cut="10-후원">
+  <div class="wmac black">
+    <div class="in">
+      <h2>WMAC 2026<br>공식 후원</h2>
+      <p class="lead">CURDIA는 2026 대구 세계마스터즈육상경기대회를 공식 후원했습니다.</p>
+      <div class="slot"><b>사진 11. 후원을 보여 주는 자료</b>대회 현장의 CURDIA 부스 사진. 얼굴이 나온 사람의 동의와 대회 로고 사용 허락을 확인한 뒤 넣기.</div>
+    </div>
+  </div>
+</section>
+<section class="made" data-cut="11-소재">
+  <div class="in">
+    <h2>무엇으로 만들었는지<br>보여 드릴게요</h2>
+    <div class="two">
+      <div><div class="slot"><b>사진 12</b>원단 표면을 가까이 찍은 컷</div><p class="cap">네오프렌·싱글스판</p></div>
+      <div><div class="slot"><b>사진 13</b>스트랩을 뒤집어 안쪽이 보이는 컷</div><p class="cap">스트랩 안쪽 EVA 폼</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 혜택 -->
+<section class="perk" data-cut="12-혜택자리">
+  <div class="in">
+    <h2>사이즈가 걱정된다면</h2>
+    <div class="slot"><b>혜택 자리: 무료 반품 안내</b>유지 여부를 확인한 뒤 조건과 기간을 함께 넣습니다. 유지하지 않으면 이 구간을 빼세요.</div>
+  </div>
+</section>
+
+<!-- 9 스펙 -->
+<section class="spec" data-cut="13-제품정보">
+  <div class="in">
+    <h2>제품 정보</h2>
+    <dl>
+      <div><dt>제품명</dt><dd>CURDIA PN 슬개건 보호대</dd></div>
+      <div><dt>모델명</dt><dd>PN-10KBC (2026년형)</dd></div>
+      <div><dt>소재</dt><dd>네오프렌·싱글스판,<br>스트랩 안쪽 EVA 폼</dd></div>
+      <div><dt>사이즈</dt><dd>S-M, L-XL</dd></div>
+      <div><dt>색상</dt><dd>블랙</dd></div>
+      <div><dt>구성</dt><dd>1EA (1개)</dd></div>
+      <div><dt>제조국</dt><dd><span class="tofill">확인 후 입력</span></dd></div>
+      <div><dt>판매원</dt><dd>(주)줌랩</dd></div>
+      <div><dt>고객센터</dt><dd>1899-7333</dd></div>
+      <div><dt>세탁</dt><dd>가볍게 손세탁한 뒤 그늘에서 완전히 말려 주세요.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 10 사이즈 고르기 -->
+<section class="size taupe" data-cut="14-사이즈고르기">
+  <div class="in">
+    <h2>사기 전에<br>둘레 한 번만 재 보세요</h2>
+    <div class="measure">
+      <svg viewBox="0 0 320 520" role="img" aria-label="무릎뼈 바로 아래 둘레를 재는 위치 그림">
+        <g transform="translate(10 0)"><use href="#leg" width="300" height="520" fill="#d6c8b7"/>
+        <ellipse cx="147" cy="222" rx="33" ry="38" fill="#bba994"/>
+        <path d="M88 278Q146 294 203 278L208 306Q146 324 82 306Z" fill="#fff"/>
+        <g stroke="#151515" stroke-width="3"><path d="M100 283v12M116 286v18M132 288v12M148 289v18M164 288v12M180 285v18M194 282v12"/></g></g>
+      </svg>
+      <div>
+        <p><b>무릎뼈 바로 아래</b>, 보호대를 감을 자리를 줄자로 한 바퀴 둘러 재세요.</p>
+        <p>줄자가 없으면 끈을 두른 뒤, 그 길이를 자로 재면 됩니다.</p>
+      </div>
+    </div>
+    <div class="range">
+      <div><b>S-M</b><span>30–43cm</span></div>
+      <div><b>L-XL</b><span>43–55cm</span></div>
+    </div>
+    <ul class="tips">
+      <li><b>43cm 근처라면 L-XL을 추천해요.</b> 조이는 길이는 벨크로로 조절할 수 있어요.</li>
+      <li>30cm보다 가늘거나 55cm보다 굵으면 맞는 사이즈가 없어요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 구매 유도 -->
+<section class="buy black" data-cut="15-구매안내">
+  <h2>둘레를 쟀다면<br>이제 고르기만 하세요</h2>
+  <p>구매 버튼을 누르고, 옵션에서 S-M 또는 L-XL을 선택해 주세요.</p>
+  <p class="small">1개 구성이에요. 양쪽 무릎에 차려면 수량을 2개로 골라 주세요.</p>
+</section>
+
+<script>
+// 사진 칸마다 실제 필요한 이미지 크기를 표시
+document.fonts.ready.then(()=>{document.querySelectorAll('.slot').forEach(s=>{
+  if(!s.querySelector('b').textContent.startsWith('사진'))return;
+  const r=s.getBoundingClientRect(),i=document.createElement('i');i.textContent=`${Math.round(r.width)}×${Math.round(r.height)}px`;s.append(i)});
+  document.body.dataset.ready=1});
+</script>
+</body>
+</html>
