@@ -2,8 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CURDIA PN 슬개건 보호대 상세페이지</title>
-<!-- 폭 전환: index.html?w=860 (네이버) / index.html?w=780 (쿠팡) -->
+<!--
+  폭: 기본 860px(네이버), 주소 뒤에 ?w=780 을 붙이면 쿠팡 폭. 휴대폰에서는 화면에 맞춰집니다.
+  사진 넣기: <div class="slot ..."> 안의 글을 지우고 <img src="사진파일.jpg" alt="설명"> 을 넣으면 칸에 꽉 차게 들어갑니다.
+  빼고 올릴 구간: data-cut="09-후기자리", data-cut="12-혜택자리" 인 section 을 통째로 지우면 됩니다.
+-->
 <style>
 @font-face{font-family:"Wanted Sans";src:url(fonts/WantedSansVariable.woff2) format("woff2");font-weight:400 1000}
 :root{
@@ -12,7 +17,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#fff}
-body{width:var(--w);margin:0 auto;background:var(--ground);color:var(--ink);
+body{width:min(var(--w),100%);margin:0 auto;background:var(--ground);color:var(--ink);
   font:500 32px/1.55 "Wanted Sans",sans-serif;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
 section{position:relative;overflow:hidden}
 .in{padding:0 var(--m)}
@@ -32,7 +37,9 @@ b{font-weight:750}
 .slot{background:var(--slot);color:var(--ink);padding:36px;display:flex;flex-direction:column;justify-content:flex-end;font-size:28px;line-height:1.45}
 .slot b{font-size:34px;line-height:1.35}
 .slot i{font-style:normal;font-size:26px;margin-top:8px}
-.full{width:var(--w)}
+.full{width:100%}
+.slot:has(img){padding:0!important}
+.slot img{display:block;width:100%;height:100%;object-fit:cover}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .two .slot{padding:28px}
 
@@ -117,6 +124,58 @@ dt{font-weight:750}
 .w780 .measure{grid-template-columns:300px 1fr;gap:28px}
 .w780 .measure svg{width:300px}
 .w780 dl div{grid-template-columns:170px 1fr;padding:26px 28px}
+
+/* 태블릿 */
+@media (min-width:701px) and (max-width:859px){h1{font-size:13.4vw} h2{font-size:9.6vw} .wmac h2{font-size:13.2vw}}
+/* 휴대폰 */
+@media (max-width:700px){
+  :root{--m:22px}
+  body{font-size:17px;line-height:1.6}
+  h1{font-size:13.4vw} h2{font-size:10vw} h3{font-size:20px}
+  .lead{font-size:18px;margin-top:18px}
+  .small{font-size:15px}
+  .slot,.two .slot{padding:16px;font-size:14px}
+  .slot b{font-size:16px}
+  .two{gap:6px}
+  .hook{padding-top:48px}
+  .hook .name{font-size:17px;margin-top:14px}
+  .hook .slot{height:104vw;margin-top:32px}
+  .strap{padding:24px var(--m)}
+  .strap p{font-size:23px} .strap .small{font-size:15px;margin-top:4px}
+  .feel{padding:68px var(--m) 72px}
+  .feel p{font-size:21px;margin-top:22px} .feel h2+p{margin-top:32px}
+  .where{padding-top:72px}
+  .cmp{margin-top:36px}
+  .cmp figure{padding-top:24px}
+  .cmp figcaption{font-size:17px;height:62px}
+  .cmp svg{width:min(150px,78%)}
+  .where .note{padding-top:14px}
+  .where .slot{height:80vw;margin-top:36px}
+  .why,.velcro,.how,.voice,.made,.perk{padding-top:76px}
+  .why .slot{margin-top:36px;height:76vw!important}
+  .why .two{margin-top:6px} .why .two .slot{height:56vw!important}
+  .velcro .slot{height:90vw} .velcro .in{padding-top:36px}
+  .bag{margin-top:76px;padding:68px 0} .bag .slot{height:80vw;margin-top:36px}
+  .how ol{margin-top:36px;gap:6px}
+  .how ol>li{grid-template-columns:43% 1fr;min-height:190px}
+  .how ol>li>div:last-child{padding:18px 16px}
+  .how ol p{font-size:16px;margin-top:6px}
+  .care{padding:40px var(--m) 44px;margin-top:6px} .care ul{margin-top:16px;gap:14px}
+  .voice .slot{height:auto;min-height:220px;margin-top:32px}
+  .wmac{margin-top:76px;padding:68px 0} .wmac h2{font-size:13.2vw}
+  .wmac .slot{height:66vw;margin-top:36px}
+  .made .two{margin-top:32px} .made .slot{height:58vw} .made .cap{font-size:16px;margin-top:10px}
+  .perk .slot{height:auto;min-height:150px;margin-top:28px}
+  .spec{padding:76px 0}
+  dl{margin-top:30px;gap:5px} dl div{grid-template-columns:86px 1fr;padding:14px 16px;font-size:16px}
+  .size{padding:68px 0 60px}
+  .measure{grid-template-columns:36% 1fr;gap:18px;margin-top:32px} .measure svg{width:100%}
+  .measure p+p{margin-top:16px}
+  .range{margin-top:36px;gap:4px} .range div{padding:18px 16px}
+  .range b{font-size:38px} .range span{font-size:19px;margin-top:4px}
+  .size .tips{margin-top:26px;gap:12px}
+  .buy{padding:60px var(--m) 72px} .buy p{font-size:18px;margin-top:18px} .buy .small{font-size:16px;margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -314,7 +373,7 @@ dt{font-weight:750}
 <script>
 // 사진 칸마다 실제 필요한 이미지 크기를 표시
 document.fonts.ready.then(()=>{document.querySelectorAll('.slot').forEach(s=>{
-  if(!s.querySelector('b').textContent.startsWith('사진'))return;
+  if(innerWidth<=700||!s.querySelector('b')?.textContent.startsWith('사진'))return;
   const r=s.getBoundingClientRect(),i=document.createElement('i');i.textContent=`${Math.round(r.width)}×${Math.round(r.height)}px`;s.append(i)});
   document.body.dataset.ready=1});
 </script>
